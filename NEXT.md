@@ -1,5 +1,89 @@
 # NEXT
 
+## ▶ 2026-12-24 (cloud, scheduled build run, nobody watching): Phase 0 and Phase 1 built. **Pure engines only: no persistence, no screens. Not deployed.**
+
+Branch `kickoff`, draft pull request [#1](https://github.com/shanelabountyai/misfire/pull/1), not merged, not marked ready.
+
+**Next: Shane reads the pull request and answers the Phase 2 questions.** Phase 2 does not start before that
+([`docs/misfire/PHASE2_PLAN.md`](docs/misfire/PHASE2_PLAN.md)).
+
+### Built
+
+- **Phase 0.** The saas-foundation v1.7.0 tree (copy commit `70d66a2`), name `misfire`, port 9700, `billing` removed by
+  the template's recipe, template documents in `docs/template/`, the scope-honesty block in `README.md`,
+  `FOUNDATION_PATCHES.md` ("None."). No template-owned file is patched.
+- **Phase 1.** Eight configuration documents (`config/misfire/`), 40 golden cases (`fixtures/golden/`), the engines
+  (`src/lib/misfire/`: canonical JSON, time, configuration, severity floor, routing, regression case, lifecycle replay,
+  clocks, Yardstick export, fake assist), four commands (`misfire:lint`, `fixtures:check`, `misfire:eval`,
+  `test:misfire`) and four CI steps that run them.
+- Decision rows D-29 to D-34; items 17 and 18 added to PRD section 17; `PHASE2_PLAN.md`.
+
+### Stubbed, deferred, or not there
+
+- **The assist is a keyword matcher** (`FakeModel`). It makes no call and is not a model. Permanent (D-4).
+- **Nothing can be reported or stored.** No table, action, route or page of Misfire's exists. Phase 2.
+- **`npm run dev` shows the template's own pages,** nothing of Misfire's.
+- `permittedEvents` is built and tested, and nothing uses it yet.
+- `notifications`, `sso` and `apikeys` came with the template and are not wired to anything of Misfire's.
+
+### Gate
+
+At commit `b874dd0`, the last one that changes code. In the cloud session, as printed:
+
+| Command | Result |
+|---|---|
+| `npm ci` | **exit 1** at `postinstall`: `Failed to fetch sha256 checksum at https://binaries.prisma.sh/... - 403 Forbidden`. Packages are installed; the Prisma client is not generated |
+| `npm run misfire:lint` | `misfire:lint: 12 files under src/lib/misfire, 0 problems` |
+| `npm run fixtures:check` | `fixtures:check: 16 files, 0 problems` |
+| `npm run misfire:eval` | `misfire:eval: 40 cases (292 expected values), 40 match, 0 differ` |
+| `npm run test:misfire` | `Test Files 29 passed (29)`, `Tests 260 passed (260)` |
+| `npm run lint` | exit 0: `1 problem (0 errors, 1 warning)`, an unused parameter in `src/app/org-hooks.ts` left by the billing removal |
+| `npm run typecheck` | **could not pass here**: 177 errors, none in Misfire's files; the missing modules are `@/generated/prisma/client` and `@/generated/prisma/enums` |
+| `npm test` | **could not pass here**: `Test Files 39 failed, 33 passed (72)`, `Tests 355 passed (355)`. No Misfire file failed. The errors are the missing Prisma client and `Invalid environment: DATABASE_URL, AUTH_SECRET, APP_URL` |
+| `npm run build` | **could not pass here**: `Turbopack build failed with 6 errors`, all `Can't resolve '@/generated/prisma/...'` |
+| `npm run foundation:drift` | `foundation:drift: clean against v1.7.0 (modules removed: billing)`, against a local tag that is not pushed |
+
+CI on the same commit ([run 51731237114](https://github.com/shanelabountyai/misfire/actions/runs/51731237114)), both jobs
+`success`:
+
+- `ci (off)`: install, lint, typecheck, the four Misfire commands (same totals as above), `prisma migrate deploy`,
+  `npx vitest run` (`Test Files 72 passed (72)`, `Tests 645 passed | 20 skipped (665)`), Playwright against a production
+  build (`13 passed`). The 20 skipped are in the template's `inv-29-33-rls.test.ts`: they run only with the repository
+  variable `RLS_ENFORCE=1`. No Misfire test is skipped.
+- `modules-removed`: `npm run foundation:check-modules`, which builds with every optional module removed.
+
+The result for the final, documents-only commit is in the pull request body.
+
+### Phase 1 exit criteria (IMPLEMENTATION_PLAN)
+
+1. `misfire:eval` reproduces every golden case: 40 of 40.
+2. Every test `PHASE1_PLAN.md` names for MF-INV-1 to MF-INV-16 exists and passes: 44 of 44, over 16 of 16 invariants, plus 2 more.
+3. `misfire:lint` clean.
+4. `fixtures:check` clean. The fixtures' commit (`016c233`) is older than the first engine commit (`97f6f91`).
+5. The template's gate: table above; green in CI.
+6. Phase 1's diff touches nothing under `prisma/`, `src/app/`, `src/core/` or `src/modules/`.
+7. `PHASE2_PLAN.md`, this file and the pull request body are written. Stopped.
+
+### Not verified
+
+- **Yardstick was not run on the engines' output.** EX-01 matches the PRD's JSON, which the kickoff run loaded in
+  Yardstick; the must-not-contain pattern is checked here with a JavaScript stand-in for Python's `re`.
+- The golden cases check the engines against the PRD's text. They do not show that the rules suit a real desk.
+- The rules on tainted cases and configuration errors have tests but no worked example in the PRD (as D-28 says).
+- Port 9700 against the port table on your Mac.
+- `PRD.md`'s opening still says "specified, not built": it was not rewritten to match the code.
+
+### You:
+
+- **You:** read pull request #1, then merge it or say what to change. No run merges it (D-10).
+- **You:** answer the 6 questions at the end of `PHASE2_PLAN.md`; "defaults" is a complete answer. Questions 1 to 3
+  shape the schema.
+- **You:** look at PRD section 17, items 17 and 18: the only two added by this run. If you agree with 17, section 10 of the PRD needs
+  one word.
+- **You:** check port 9700 against the port table in `~/.claude/CLAUDE.md`, and add the row if it is free.
+- **You:** add the misfire row to saas-foundation's `CLONES.md` (no run writes to that repository).
+- **You:** on your Mac, for `foundation:drift`: `git tag v1.7.0 70d66a2` (local; do not push it).
+
 ## ▶ 2026-12-24 (cloud, scheduled kickoff run, nobody watching): PRD, kickoff kit and Phase 1 plan written. **Documents only. Nothing is built. Not deployed.**
 
 Branch `kickoff`, draft pull request [#1](https://github.com/shanelabountyai/misfire/pull/1) ("misfire: PRD, kickoff kit and Phase 1 engines"), not merged.
