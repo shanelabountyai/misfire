@@ -5,7 +5,7 @@ One card per piece of work, for every phase. A card is done when its "Done when"
 are refined in their own plans at the gate before them. Scope: [`PRD.md`](PRD.md). Gates:
 [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
-Status key: **done**, **next** (the build run), **later**.
+Status key: **done**, **next**, **later**. Phase 0 and 1 gate results are in [`NEXT.md`](../../NEXT.md).
 
 ## Kickoff (documents only)
 
@@ -20,35 +20,35 @@ Status key: **done**, **next** (the build run), **later**.
 
 | Card | What | Done when | Status |
 |---|---|---|---|
-| P0-1 | Fetch saas-foundation at tag v1.7.0 and check the commit | the commit is `4938406…` as `KICKOFF.md` states, or the run stops Phase 0 and says what it found | next |
-| P0-2 | Tree copy, one commit, kit files untouched | Phase 0 exit criterion 3 | next |
-| P0-3 | `new-project` for `misfire` on port 9700 | `package.json` name is `misfire`; scripts use 9700 | next |
-| P0-4 | Remove `billing` by the template's recipe | `foundation:drift` accepts the result | next |
-| P0-5 | Template documents to `docs/template/`; leftovers not copied | no `audit/`, `spikes/`, `CLONES.md`, `docs/audits/` in the tree | next |
-| P0-6 | `README.md`: scope-honesty block and "specified, not built" status line | the block is the text in `KICKOFF.md`, verbatim | next |
-| P0-7 | `FOUNDATION_PATCHES.md` | exists, lists no patch unless one was needed | next |
-| P0-8 | Phase 0 gate | every exit criterion passed or recorded as could not run | next |
+| P0-1 | Fetch saas-foundation at tag v1.7.0 and check the commit | the commit is `4938406…` as `KICKOFF.md` states, or the run stops Phase 0 and says what it found | done |
+| P0-2 | Tree copy, one commit, kit files untouched | Phase 0 exit criterion 3 | done |
+| P0-3 | `new-project` for `misfire` on port 9700 | `package.json` name is `misfire`; scripts use 9700 | done |
+| P0-4 | Remove `billing` by the template's recipe | `foundation:drift` accepts the result | done |
+| P0-5 | Template documents to `docs/template/`; leftovers not copied | no `audit/`, `spikes/`, `CLONES.md`, `docs/audits/` in the tree | done |
+| P0-6 | `README.md`: scope-honesty block and "specified, not built" status line | the block is the text in `KICKOFF.md`, verbatim | done |
+| P0-7 | `FOUNDATION_PATCHES.md` | exists, lists no patch unless one was needed | done |
+| P0-8 | Phase 0 gate | every exit criterion passed or recorded as could not run | done |
 
 ## Phase 1: pure domain engines
 
 | Card | What | PRD | Done when | Status |
 |---|---|---|---|---|
-| P1-1 | Scripts: `test:misfire`, `misfire:lint`, `misfire:eval`, `fixtures:check` | 14 | the four commands exist; `misfire:eval` prints `0 cases` before fixtures are wired | next |
-| P1-2 | Illustrative configuration | 6 | eight files under `config/misfire/`, exactly as the PRD prints them | next |
-| P1-3 | Golden fixtures and manifest, before any engine | 5.1, 6.8, 9, 11.3, 12 | committed; `fixtures:check` clean | next |
-| P1-4 | Canonical JSON | 4 rule 8 | key-reorder test passes | next |
-| P1-5 | Time | 5 | TM-01 to TM-06 match | next |
-| P1-6 | Configuration loading and validation | 6 | each invalid document is refused with `CONFIG_INVALID` | next |
-| P1-7 | Severity floor | 6.2 | CL-01 to CL-06 match | next |
-| P1-8 | Routing | 6.4 | RT-01 to RT-04 match | next |
-| P1-9 | Regression-case validator and escaping | 10 | the case tests pass; EX-02 matches | next |
-| P1-10 | Lifecycle replay | 7 | LC-01 to LC-05 match, code by code | next |
-| P1-11 | Clocks | 8 | CK-01 to CK-12 match | next |
-| P1-12 | Export in Yardstick's format | 11 | EX-01 matches byte for byte | next |
-| P1-13 | Fake assist | 12 | AI-01 to AI-05 match | next |
-| P1-14 | Invariant tests MF-INV-1 to MF-INV-16 | 13 | every test named in `PHASE1_PLAN.md` exists and passes | next |
-| P1-15 | `misfire:lint` complete | 4 rules 1, 2 | a planted violation fails it; the real tree passes | next |
-| P1-16 | Phase 1 gate, `PHASE2_PLAN.md`, hand-off | 14 | gate recorded; stop | next |
+| P1-1 | Scripts: `test:misfire`, `misfire:lint`, `misfire:eval`, `fixtures:check` | 14 | the four commands exist; `misfire:eval` prints `0 cases` before fixtures are wired | done |
+| P1-2 | Illustrative configuration | 6 | eight files under `config/misfire/`, exactly as the PRD prints them | done |
+| P1-3 | Golden fixtures and manifest, before any engine | 5.1, 6.8, 9, 11.3, 12 | committed; `fixtures:check` clean | done |
+| P1-4 | Canonical JSON | 4 rule 8 | key-reorder test passes | done |
+| P1-5 | Time | 5 | TM-01 to TM-06 match | done |
+| P1-6 | Configuration loading and validation | 6 | each invalid document is refused with `CONFIG_INVALID` | done |
+| P1-7 | Severity floor | 6.2 | CL-01 to CL-06 match | done |
+| P1-8 | Routing | 6.4 | RT-01 to RT-04 match | done |
+| P1-9 | Regression-case validator and escaping | 10 | the case tests pass; EX-02 matches | done |
+| P1-10 | Lifecycle replay | 7 | LC-01 to LC-05 match, code by code | done |
+| P1-11 | Clocks | 8 | CK-01 to CK-12 match | done |
+| P1-12 | Export in Yardstick's format | 11 | EX-01 matches byte for byte | done |
+| P1-13 | Fake assist | 12 | AI-01 to AI-05 match | done |
+| P1-14 | Invariant tests MF-INV-1 to MF-INV-16 | 13 | every test named in `PHASE1_PLAN.md` exists and passes | done |
+| P1-15 | `misfire:lint` complete | 4 rules 1, 2 | a planted violation fails it; the real tree passes | done |
+| P1-16 | Phase 1 gate, `PHASE2_PLAN.md`, hand-off | 14 | gate recorded; stop | done |
 
 ## Phase 2: persistence and screens
 

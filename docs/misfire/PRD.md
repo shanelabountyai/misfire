@@ -922,3 +922,8 @@ Each has a default in force. Accepting a default needs no reply. The row in `DEC
 16. **The illustrative numbers** (targets, at-risk share, provisional severity, the rules and keywords). (a) As
     written. (b) Your values. **Default: (a)**. Changing one that a worked example uses means re-deriving that
     example by hand first. [D-13]
+17. **Numbers in the sensitive check** (added by the build run). (a) A sensitive term is also looked for in the numbers
+    of a case's `input`, because MF-INV-13 says no exported input holds one. (b) Only in strings and keys, as section
+    10 is worded. **Recommendation and default: (a)**. If you agree, section 10 needs the word "number". [D-31]
+18. **Smaller engine readings** (added by the build run): eight cases the text is silent on, each read strictly and
+    listed in one row. **Default: as built.** [D-32]
