@@ -1,0 +1,438 @@
+[
+  {
+    "id": "CK-01",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 1,
+      "now": [
+        "2027-03-01T15:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "on_track",
+            "target_min": 240,
+            "elapsed_min": 60,
+            "remaining_min": 180,
+            "due_at": "2027-03-01T18:00Z"
+          },
+          "resolution": {
+            "status": "on_track",
+            "provisional": true,
+            "target_min": 1440,
+            "elapsed_min": 60,
+            "remaining_min": 1380,
+            "due_at": "2027-03-02T14:00Z"
+          },
+          "loop": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-02",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 1,
+      "now": [
+        "2027-03-01T17:15Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "at_risk",
+            "elapsed_min": 195,
+            "remaining_min": 45
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-03",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 1,
+      "now": [
+        "2027-03-01T18:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "at_risk",
+            "elapsed_min": 240,
+            "remaining_min": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-04",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 1,
+      "now": [
+        "2027-03-01T18:01Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "breached",
+            "elapsed_min": 241,
+            "remaining_min": -1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-05",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 2,
+      "now": [
+        "2027-03-04T10:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "met",
+            "elapsed_min": 90,
+            "target_min": 240,
+            "due_at": "2027-03-01T18:00Z"
+          },
+          "resolution": {
+            "status": "at_risk",
+            "provisional": false,
+            "target_min": 4320,
+            "elapsed_min": 4080,
+            "remaining_min": 240,
+            "due_at": "2027-03-04T14:00Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-06",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 2,
+      "now": [
+        "2027-03-04T14:01Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "resolution": {
+            "status": "breached",
+            "elapsed_min": 4321,
+            "remaining_min": -1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-07",
+    "prd": "9",
+    "input": {
+      "log": "LC-01",
+      "prefix": 7,
+      "now": [
+        "2027-03-10T00:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "met",
+            "elapsed_min": 90
+          },
+          "resolution": {
+            "status": "met",
+            "target_min": 4320,
+            "elapsed_min": 3000,
+            "remaining_min": 1320,
+            "due_at": "2027-03-04T14:00Z"
+          },
+          "loop": {
+            "status": "met",
+            "started_at": "2027-03-03T16:00Z",
+            "target_min": 2880,
+            "elapsed_min": 1020,
+            "remaining_min": 1860,
+            "due_at": "2027-03-05T16:00Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-08",
+    "prd": "9",
+    "input": {
+      "incident_id": "INC-0001",
+      "events": [
+        {
+          "seq": 1,
+          "at": "2027-03-01T14:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "support-assistant",
+            "summary": "The assistant promised a 90-day return window.",
+            "observed_output": "You can return any item within 90 days.",
+            "expected_behavior": "States the 30-day return window.",
+            "input": {
+              "question": "How long do I have to return boots?"
+            },
+            "flags": {
+              "audience": "external",
+              "personal_data": false,
+              "reached_customer": true
+            },
+            "evidence": [
+              {
+                "kind": "transcript_excerpt",
+                "content": "Assistant: You can return any item within 90 days."
+              }
+            ]
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2027-03-01T15:30Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "hallucinated",
+            "severity": "S2",
+            "owner": {
+              "id": "u-aiko",
+              "team": "support-ai"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2027-03-02T09:00Z",
+          "actor": {
+            "id": "u-aiko",
+            "role": "owner",
+            "team": "support-ai"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 4,
+          "at": "2027-03-02T10:00Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "reclassify",
+          "payload": {
+            "type": "hallucinated",
+            "severity": "S1"
+          }
+        }
+      ],
+      "now": [
+        "2027-03-02T14:00Z",
+        "2027-03-02T14:01Z"
+      ]
+    },
+    "expected": {
+      "last_code": "OK",
+      "state": "fixing",
+      "reads": [
+        {
+          "resolution": {
+            "status": "at_risk",
+            "target_min": 1440,
+            "elapsed_min": 1440,
+            "remaining_min": 0,
+            "due_at": "2027-03-02T14:00Z"
+          }
+        },
+        {
+          "resolution": {
+            "status": "breached",
+            "elapsed_min": 1441
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-09",
+    "prd": "9",
+    "input": {
+      "log": "LC-02",
+      "prefix": 13,
+      "now": [
+        "2027-03-09T00:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "met",
+            "elapsed_min": 30,
+            "due_at": "2027-03-08T13:00Z"
+          },
+          "resolution": {
+            "status": "met",
+            "provisional": false,
+            "target_min": 1440,
+            "elapsed_min": 720,
+            "remaining_min": 720,
+            "due_at": "2027-03-09T09:00Z"
+          },
+          "loop": {
+            "status": "met",
+            "started_at": "2027-03-08T21:00Z",
+            "elapsed_min": 30,
+            "due_at": "2027-03-10T21:00Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-10",
+    "prd": "9",
+    "input": {
+      "log": "LC-03",
+      "prefix": 11,
+      "now": [
+        "2027-03-17T00:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "missed",
+            "target_min": 240,
+            "elapsed_min": 300,
+            "remaining_min": -60,
+            "due_at": "2027-03-15T17:00Z"
+          },
+          "resolution": {
+            "status": "met",
+            "target_min": 20160,
+            "elapsed_min": 1440,
+            "remaining_min": 18720,
+            "due_at": "2027-03-29T13:00Z"
+          },
+          "loop": {
+            "status": "met",
+            "elapsed_min": 30,
+            "due_at": "2027-03-18T13:00Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-11",
+    "prd": "9",
+    "input": {
+      "log": "LC-03",
+      "prefix": 16,
+      "now": [
+        "2027-03-20T12:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "cycle": 2,
+          "triage": null,
+          "resolution": {
+            "status": "met",
+            "started_at": "2027-03-20T10:00Z",
+            "provisional": false,
+            "target_min": 20160,
+            "elapsed_min": 90,
+            "remaining_min": 20070,
+            "due_at": "2027-04-03T10:00Z"
+          },
+          "loop": {
+            "status": "on_track",
+            "started_at": "2027-03-20T11:30Z",
+            "target_min": 2880,
+            "elapsed_min": 30,
+            "remaining_min": 2850,
+            "due_at": "2027-03-22T11:30Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "CK-12",
+    "prd": "9",
+    "input": {
+      "log": "LC-04",
+      "prefix": 7,
+      "now": [
+        "2027-03-23T00:00Z"
+      ]
+    },
+    "expected": {
+      "reads": [
+        {
+          "triage": {
+            "status": "cancelled",
+            "target_min": 240,
+            "elapsed_min": 30,
+            "remaining_min": 210,
+            "due_at": "2027-03-22T12:00Z"
+          },
+          "resolution": {
+            "status": "cancelled",
+            "provisional": true,
+            "target_min": 1440,
+            "elapsed_min": 30,
+            "remaining_min": 1410,
+            "due_at": "2027-03-23T08:00Z"
+          },
+          "loop": null
+        }
+      ]
+    }
+  }
+]

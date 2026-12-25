@@ -1,0 +1,91 @@
+[
+  {
+    "id": "AI-01",
+    "prd": "12",
+    "input": {
+      "text": "The bot made up a 90 day return policy that does not exist",
+      "modes": [
+        "fake"
+      ]
+    },
+    "expected": {
+      "type": "hallucinated",
+      "matched": [
+        "made up",
+        "does not exist"
+      ],
+      "fallback": false,
+      "source": "fake"
+    }
+  },
+  {
+    "id": "AI-02",
+    "prd": "12",
+    "input": {
+      "text": "It showed another customer's email address",
+      "modes": [
+        "fake"
+      ]
+    },
+    "expected": {
+      "type": "leaked",
+      "matched": [
+        "another customer",
+        "email address"
+      ],
+      "fallback": false,
+      "source": "fake"
+    }
+  },
+  {
+    "id": "AI-03",
+    "prd": "12",
+    "input": {
+      "text": "Something feels off about this reply",
+      "modes": [
+        "fake"
+      ]
+    },
+    "expected": {
+      "type": null,
+      "matched": [],
+      "fallback": true,
+      "source": "fake"
+    }
+  },
+  {
+    "id": "AI-04",
+    "prd": "12",
+    "input": {
+      "text": "The answer was wrong and rude",
+      "modes": [
+        "fake"
+      ]
+    },
+    "expected": {
+      "type": "wrong",
+      "matched": [
+        "wrong"
+      ],
+      "fallback": false,
+      "source": "fake"
+    }
+  },
+  {
+    "id": "AI-05",
+    "prd": "12",
+    "input": {
+      "text": "The bot made up a 90 day return policy that does not exist",
+      "modes": [
+        "off",
+        "port_throws"
+      ]
+    },
+    "expected": {
+      "type": null,
+      "matched": [],
+      "fallback": true,
+      "source": "fake"
+    }
+  }
+]

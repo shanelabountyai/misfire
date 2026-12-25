@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "id": "SR-1", "when": { "type": ["leaked"], "personal_data": true }, "min_severity": "S1" },
+    { "id": "SR-2", "when": { "type": ["unsafe"], "audience": ["external"] }, "min_severity": "S1" },
+    { "id": "SR-3", "when": { "type": ["leaked"] }, "min_severity": "S2" },
+    { "id": "SR-4", "when": { "type": ["unsafe"] }, "min_severity": "S2" },
+    { "id": "SR-5", "when": { "type": ["wrong", "hallucinated"], "audience": ["external"], "reached_customer": true }, "min_severity": "S2" },
+    { "id": "SR-6", "when": { "type": ["off_brand"], "audience": ["external"] }, "min_severity": "S3" }
+  ]
+}

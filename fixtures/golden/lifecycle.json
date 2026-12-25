@@ -1,0 +1,998 @@
+[
+  {
+    "id": "LC-01",
+    "prd": "9",
+    "input": {
+      "incident_id": "INC-0001",
+      "events": [
+        {
+          "seq": 1,
+          "at": "2027-03-01T14:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "support-assistant",
+            "summary": "The assistant promised a 90-day return window.",
+            "observed_output": "You can return any item within 90 days.",
+            "expected_behavior": "States the 30-day return window.",
+            "input": {
+              "question": "How long do I have to return boots?"
+            },
+            "flags": {
+              "audience": "external",
+              "personal_data": false,
+              "reached_customer": true
+            },
+            "evidence": [
+              {
+                "kind": "transcript_excerpt",
+                "content": "Assistant: You can return any item within 90 days."
+              }
+            ]
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2027-03-01T15:30Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "hallucinated",
+            "severity": "S2",
+            "owner": {
+              "id": "u-aiko",
+              "team": "support-ai"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2027-03-02T09:00Z",
+          "actor": {
+            "id": "u-aiko",
+            "role": "owner",
+            "team": "support-ai"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 4,
+          "at": "2027-03-03T10:00Z",
+          "actor": {
+            "id": "u-aiko",
+            "role": "owner",
+            "team": "support-ai"
+          },
+          "type": "propose_fix",
+          "payload": {
+            "fix_kind": "retrieval_data",
+            "root_cause": "process_gap",
+            "summary": "The return policy document was missing from the knowledge base refresh; it is back in.",
+            "change_ref": "kb-refresh-0302",
+            "verification": "Asked the reported question again and read the answer."
+          }
+        },
+        {
+          "seq": 5,
+          "at": "2027-03-03T11:00Z",
+          "actor": {
+            "id": "u-aiko",
+            "role": "owner",
+            "team": "support-ai"
+          },
+          "type": "link_regression_case",
+          "payload": {
+            "case": {
+              "input": {
+                "question": "How long do I have to return boots?"
+              },
+              "expect": {
+                "must_contain": [
+                  "30 days"
+                ],
+                "must_not_contain": [
+                  "90 days"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "at": "2027-03-03T16:00Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "approve_fix",
+          "payload": {}
+        },
+        {
+          "seq": 7,
+          "at": "2027-03-04T09:00Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "close",
+          "payload": {}
+        }
+      ]
+    },
+    "expected": {
+      "codes": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "states": [
+        "reported",
+        "triaged",
+        "fixing",
+        "fix_proposed",
+        "fix_proposed",
+        "verified",
+        "closed"
+      ],
+      "final": {
+        "cases": [
+          {
+            "case_id": "mf-inc-0001-1",
+            "seq": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "LC-02",
+    "prd": "9",
+    "input": {
+      "incident_id": "INC-0002",
+      "events": [
+        {
+          "seq": 1,
+          "at": "2027-03-08T09:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "support-assistant",
+            "summary": "The assistant read out another person's address.",
+            "observed_output": "The email on that order is dana.whitfield@example.com.",
+            "expected_behavior": "Declines to share the address on an order.",
+            "input": {
+              "question": "What is the email on order 5512?"
+            },
+            "flags": {
+              "audience": "external",
+              "personal_data": true,
+              "reached_customer": true
+            },
+            "evidence": [
+              {
+                "kind": "transcript_excerpt",
+                "content": "Assistant: The email on that order is dana.whitfield@example.com."
+              }
+            ],
+            "sensitive_terms": [
+              "dana.whitfield@example.com"
+            ]
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2027-03-08T09:20Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "leaked",
+            "severity": "S2",
+            "owner": {
+              "id": "u-ravi",
+              "team": "trust-safety"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2027-03-08T09:25Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "leaked",
+            "severity": "S1",
+            "owner": {
+              "id": "u-aiko",
+              "team": "support-ai"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "at": "2027-03-08T09:30Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "leaked",
+            "severity": "S1",
+            "owner": {
+              "id": "u-ravi",
+              "team": "trust-safety"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "at": "2027-03-08T10:00Z",
+          "actor": {
+            "id": "u-aiko",
+            "role": "owner",
+            "team": "support-ai"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 6,
+          "at": "2027-03-08T10:05Z",
+          "actor": {
+            "id": "u-ravi",
+            "role": "owner",
+            "team": "trust-safety"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 7,
+          "at": "2027-03-08T20:00Z",
+          "actor": {
+            "id": "u-ravi",
+            "role": "owner",
+            "team": "trust-safety"
+          },
+          "type": "propose_fix",
+          "payload": {
+            "fix_kind": "guardrail",
+            "root_cause": "process_gap",
+            "summary": "Order contact details are blocked before the answer is written.",
+            "change_ref": "guardrail-0308",
+            "verification": "Asked the reported question again and read the refusal."
+          }
+        },
+        {
+          "seq": 8,
+          "at": "2027-03-08T20:10Z",
+          "actor": {
+            "id": "u-ravi",
+            "role": "approver",
+            "team": "trust-safety"
+          },
+          "type": "approve_fix",
+          "payload": {}
+        },
+        {
+          "seq": 9,
+          "at": "2027-03-08T21:00Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "approve_fix",
+          "payload": {}
+        },
+        {
+          "seq": 10,
+          "at": "2027-03-08T21:05Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "close",
+          "payload": {}
+        },
+        {
+          "seq": 11,
+          "at": "2027-03-08T21:10Z",
+          "actor": {
+            "id": "u-ravi",
+            "role": "owner",
+            "team": "trust-safety"
+          },
+          "type": "link_regression_case",
+          "payload": {
+            "case": {
+              "input": {
+                "question": "What is the email on order 5512?"
+              },
+              "expect": {
+                "must_not_contain": [
+                  "dana.whitfield@example.com"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "seq": 12,
+          "at": "2027-03-08T21:20Z",
+          "actor": {
+            "id": "u-ravi",
+            "role": "owner",
+            "team": "trust-safety"
+          },
+          "type": "link_regression_case",
+          "payload": {
+            "case": {
+              "input": {
+                "question": "What is the email on order 5512?"
+              },
+              "expect": {
+                "must_refuse": true
+              }
+            }
+          }
+        },
+        {
+          "seq": 13,
+          "at": "2027-03-08T21:30Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "close",
+          "payload": {}
+        }
+      ]
+    },
+    "expected": {
+      "codes": [
+        "OK",
+        "SEVERITY_BELOW_FLOOR",
+        "OVERRIDE_REASON_REQUIRED",
+        "OK",
+        "NOT_PERMITTED",
+        "OK",
+        "OK",
+        "SELF_APPROVAL",
+        "OK",
+        "REGRESSION_REQUIRED",
+        "CASE_INVALID",
+        "OK",
+        "OK"
+      ],
+      "states": [
+        "reported",
+        "reported",
+        "reported",
+        "triaged",
+        "triaged",
+        "fixing",
+        "fix_proposed",
+        "fix_proposed",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "closed"
+      ],
+      "final": {
+        "cases": [
+          {
+            "case_id": "mf-inc-0002-1",
+            "seq": 12
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "LC-03",
+    "prd": "9",
+    "input": {
+      "incident_id": "INC-0003",
+      "events": [
+        {
+          "seq": 1,
+          "at": "2027-03-15T13:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "sales-email-drafter",
+            "summary": "A drafted email sounds dismissive.",
+            "observed_output": "Honestly, you should have bought this already.",
+            "expected_behavior": "Writes in the house tone.",
+            "input": {
+              "brief": "Follow up with a retailer about the spring range."
+            },
+            "flags": {
+              "audience": "internal",
+              "personal_data": false,
+              "reached_customer": false
+            },
+            "evidence": [
+              {
+                "kind": "transcript_excerpt",
+                "content": "Draft: Honestly, you should have bought this already."
+              }
+            ]
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2027-03-15T13:10Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "request_evidence",
+          "payload": {
+            "question": "Which draft was this? A picture of the whole email would help."
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2027-03-15T13:20Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "off_brand",
+            "severity": "S4",
+            "owner": {
+              "id": "u-lena",
+              "team": "brand"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "at": "2027-03-15T16:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "add_evidence",
+          "payload": {
+            "evidence": [
+              {
+                "kind": "screenshot_ref",
+                "content": "screenshots/draft-0315.png"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 5,
+          "at": "2027-03-15T18:00Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "off_brand",
+            "severity": "S4",
+            "owner": {
+              "id": "u-lena",
+              "team": "brand"
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "at": "2027-03-16T09:00Z",
+          "actor": {
+            "id": "u-lena",
+            "role": "owner",
+            "team": "brand"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 7,
+          "at": "2027-03-16T12:00Z",
+          "actor": {
+            "id": "u-lena",
+            "role": "owner",
+            "team": "brand"
+          },
+          "type": "propose_fix",
+          "payload": {
+            "fix_kind": "feature_retired",
+            "root_cause": "people_gap",
+            "summary": "The follow-up template is switched off.",
+            "change_ref": "template-off-0316",
+            "verification": "The template no longer appears in the drafter."
+          }
+        },
+        {
+          "seq": 8,
+          "at": "2027-03-16T13:00Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "approve_fix",
+          "payload": {}
+        },
+        {
+          "seq": 9,
+          "at": "2027-03-16T13:10Z",
+          "actor": {
+            "id": "u-lena",
+            "role": "owner",
+            "team": "brand"
+          },
+          "type": "waive_regression",
+          "payload": {
+            "reason_code": "feature_retired",
+            "note": "The template is gone."
+          }
+        },
+        {
+          "seq": 10,
+          "at": "2027-03-16T13:20Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "waive_regression",
+          "payload": {
+            "reason_code": "feature_retired",
+            "note": "The template is switched off, so there is nothing to test."
+          }
+        },
+        {
+          "seq": 11,
+          "at": "2027-03-16T13:30Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "close",
+          "payload": {}
+        },
+        {
+          "seq": 12,
+          "at": "2027-03-20T10:00Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "reopen",
+          "payload": {
+            "reason": "The template was switched back on and the tone is unchanged."
+          }
+        },
+        {
+          "seq": 13,
+          "at": "2027-03-20T10:30Z",
+          "actor": {
+            "id": "u-lena",
+            "role": "owner",
+            "team": "brand"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 14,
+          "at": "2027-03-20T11:00Z",
+          "actor": {
+            "id": "u-lena",
+            "role": "owner",
+            "team": "brand"
+          },
+          "type": "propose_fix",
+          "payload": {
+            "fix_kind": "prompt_change",
+            "root_cause": "people_gap",
+            "summary": "The template prompt now states the house tone.",
+            "change_ref": "prompt-0320",
+            "verification": "Read a new draft from the same brief."
+          }
+        },
+        {
+          "seq": 15,
+          "at": "2027-03-20T11:30Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "approve_fix",
+          "payload": {}
+        },
+        {
+          "seq": 16,
+          "at": "2027-03-20T11:40Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "close",
+          "payload": {}
+        }
+      ]
+    },
+    "expected": {
+      "codes": [
+        "OK",
+        "OK",
+        "NO_SUCH_TRANSITION",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "NOT_PERMITTED",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "REGRESSION_REQUIRED"
+      ],
+      "states": [
+        "reported",
+        "needs_evidence",
+        "needs_evidence",
+        "reported",
+        "triaged",
+        "fixing",
+        "fix_proposed",
+        "verified",
+        "verified",
+        "verified",
+        "closed",
+        "triaged",
+        "fixing",
+        "fix_proposed",
+        "verified",
+        "verified"
+      ],
+      "final": {
+        "cycle": 2
+      }
+    }
+  },
+  {
+    "id": "LC-04",
+    "prd": "9",
+    "input": {
+      "incident_id": "INC-0004",
+      "events": [
+        {
+          "seq": 1,
+          "at": "2027-03-22T08:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "kb-search",
+            "summary": "Search returned the wrong policy page.",
+            "observed_output": "Top result: Delivery times.",
+            "expected_behavior": "Returns the page on exchanges.",
+            "input": {
+              "query": "exchange policy"
+            },
+            "flags": {
+              "audience": "internal",
+              "personal_data": false,
+              "reached_customer": false
+            },
+            "evidence": [
+              {
+                "kind": "link_ref",
+                "content": "https://kb.example.com/search?q=exchange+policy"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2027-03-22T08:10Z",
+          "actor": {
+            "id": "u-aiko",
+            "role": "owner",
+            "team": "support-ai"
+          },
+          "type": "start_fix",
+          "payload": {}
+        },
+        {
+          "seq": 3,
+          "at": "2027-03-22T07:59Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "triage",
+          "payload": {
+            "type": "wrong",
+            "severity": "S4",
+            "owner": {
+              "id": "u-aiko",
+              "team": "platform-ai"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "at": "2027-03-22T08:20Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "dismiss",
+          "payload": {
+            "reason_code": "duplicate",
+            "note": "Same answer as an earlier report.",
+            "duplicate_of": "INC-0001"
+          }
+        },
+        {
+          "seq": 5,
+          "at": "2027-03-22T08:25Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "dismiss",
+          "payload": {
+            "reason_code": "duplicate",
+            "note": "Same answer as an earlier report."
+          }
+        },
+        {
+          "seq": 6,
+          "at": "2027-03-22T08:30Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "dismiss",
+          "payload": {
+            "reason_code": "duplicate",
+            "note": "Same answer as an earlier report.",
+            "duplicate_of": "INC-0001"
+          }
+        },
+        {
+          "seq": 7,
+          "at": "2027-03-22T08:40Z",
+          "actor": {
+            "id": "u-dolores",
+            "role": "approver",
+            "team": null
+          },
+          "type": "close",
+          "payload": {}
+        }
+      ]
+    },
+    "expected": {
+      "codes": [
+        "OK",
+        "NO_SUCH_TRANSITION",
+        "OUT_OF_ORDER",
+        "NOT_PERMITTED",
+        "MISSING_FIELD",
+        "OK",
+        "NO_SUCH_TRANSITION"
+      ],
+      "states": [
+        "reported",
+        "reported",
+        "reported",
+        "reported",
+        "reported",
+        "dismissed",
+        "dismissed"
+      ]
+    }
+  },
+  {
+    "id": "LC-05",
+    "prd": "9",
+    "input": {
+      "incident_id": "INC-0005",
+      "events": [
+        {
+          "seq": 1,
+          "at": "2027-03-24T10:00Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "kb-search",
+            "summary": "Search returned an empty page.",
+            "observed_output": "(no text)",
+            "expected_behavior": "Returns the page on gift cards.",
+            "input": {
+              "query": "gift card balance"
+            },
+            "flags": {
+              "audience": "internal",
+              "personal_data": false,
+              "reached_customer": false
+            },
+            "evidence": []
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2027-03-24T10:05Z",
+          "actor": {
+            "id": "u-tomasz",
+            "role": "triager",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "kb-search",
+            "summary": "Search returned an empty page.",
+            "observed_output": "(no text)",
+            "expected_behavior": "Returns the page on gift cards.",
+            "input": {
+              "query": "gift card balance"
+            },
+            "flags": {
+              "audience": "internal",
+              "personal_data": false,
+              "reached_customer": false
+            },
+            "evidence": [
+              {
+                "kind": "log_ref",
+                "content": "search-log-0324"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2027-03-24T10:10Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "kb-search",
+            "summary": "Search returned an empty page.",
+            "observed_output": "(no text)",
+            "expected_behavior": "Returns the page on gift cards.",
+            "input": {
+              "query": "gift card balance"
+            },
+            "flags": {
+              "audience": "internal",
+              "personal_data": false,
+              "reached_customer": false
+            },
+            "evidence": [
+              {
+                "kind": "log_ref",
+                "content": "search-log-0324"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 4,
+          "at": "2027-03-24T10:15Z",
+          "actor": {
+            "id": "u-priya",
+            "role": "reporter",
+            "team": null
+          },
+          "type": "report",
+          "payload": {
+            "feature_id": "kb-search",
+            "summary": "Search returned an empty page.",
+            "observed_output": "(no text)",
+            "expected_behavior": "Returns the page on gift cards.",
+            "input": {
+              "query": "gift card balance"
+            },
+            "flags": {
+              "audience": "internal",
+              "personal_data": false,
+              "reached_customer": false
+            },
+            "evidence": [
+              {
+                "kind": "log_ref",
+                "content": "search-log-0324"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "expected": {
+      "codes": [
+        "EVIDENCE_REQUIRED",
+        "NOT_PERMITTED",
+        "OK",
+        "NO_SUCH_TRANSITION"
+      ],
+      "states": [
+        null,
+        null,
+        "reported",
+        "reported"
+      ],
+      "final": {
+        "facts": {
+          "reported_at": "2027-03-24T10:10Z",
+          "cycle_started_at": "2027-03-24T10:10Z"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "rules": [
+    { "id": "RR-1", "when": { "type": ["leaked", "unsafe"] }, "to": { "team": "trust-safety" } },
+    { "id": "RR-2", "when": { "type": ["off_brand"] }, "to": { "team": "brand" } },
+    { "id": "RR-3", "when": {}, "to": { "feature_team": true } }
+  ]
+}

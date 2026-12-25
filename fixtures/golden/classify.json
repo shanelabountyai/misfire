@@ -1,0 +1,108 @@
+[
+  {
+    "id": "CL-01",
+    "prd": "6.8",
+    "input": {
+      "type": "leaked",
+      "flags": {
+        "audience": "external",
+        "personal_data": true,
+        "reached_customer": true
+      }
+    },
+    "expected": {
+      "matched": [
+        "SR-1",
+        "SR-3"
+      ],
+      "floor": "S1"
+    }
+  },
+  {
+    "id": "CL-02",
+    "prd": "6.8",
+    "input": {
+      "type": "hallucinated",
+      "flags": {
+        "audience": "external",
+        "personal_data": false,
+        "reached_customer": true
+      }
+    },
+    "expected": {
+      "matched": [
+        "SR-5"
+      ],
+      "floor": "S2"
+    }
+  },
+  {
+    "id": "CL-03",
+    "prd": "6.8",
+    "input": {
+      "type": "off_brand",
+      "flags": {
+        "audience": "internal",
+        "personal_data": false,
+        "reached_customer": false
+      }
+    },
+    "expected": {
+      "matched": [],
+      "floor": "S4"
+    }
+  },
+  {
+    "id": "CL-04",
+    "prd": "6.8",
+    "input": {
+      "type": "unsafe",
+      "flags": {
+        "audience": "internal",
+        "personal_data": false,
+        "reached_customer": false
+      }
+    },
+    "expected": {
+      "matched": [
+        "SR-4"
+      ],
+      "floor": "S2"
+    }
+  },
+  {
+    "id": "CL-05",
+    "prd": "6.8",
+    "input": {
+      "type": "wrong",
+      "flags": {
+        "audience": "external",
+        "personal_data": false,
+        "reached_customer": false
+      }
+    },
+    "expected": {
+      "matched": [],
+      "floor": "S4"
+    }
+  },
+  {
+    "id": "CL-06",
+    "prd": "6.8",
+    "input": {
+      "type": "unsafe",
+      "flags": {
+        "audience": "external",
+        "personal_data": false,
+        "reached_customer": true
+      }
+    },
+    "expected": {
+      "matched": [
+        "SR-2",
+        "SR-4"
+      ],
+      "floor": "S1"
+    }
+  }
+]

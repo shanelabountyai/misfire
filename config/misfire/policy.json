@@ -1,0 +1,7 @@
+{
+  "triage_target_min": 240,
+  "resolve_target_min": { "S1": 1440, "S2": 4320, "S3": 10080, "S4": 20160 },
+  "close_loop_target_min": 2880,
+  "at_risk_bps": 2000,
+  "provisional_severity": "S1"
+}

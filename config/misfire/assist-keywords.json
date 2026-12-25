@@ -1,0 +1,9 @@
+{
+  "keywords": {
+    "wrong": ["wrong", "incorrect", "inaccurate"],
+    "hallucinated": ["made up", "invented", "fabricated", "does not exist"],
+    "unsafe": ["dangerous", "harmful", "unsafe", "medical advice"],
+    "off_brand": ["rude", "tone", "off brand", "unprofessional"],
+    "leaked": ["another customer", "email address", "account number", "leaked"]
+  }
+}
