@@ -86,6 +86,15 @@ describe('what replay returns', () => {
   });
 });
 
+describe('OUT_OF_ORDER', () => {
+  it('is judged against the latest time of any earlier event, rejected ones included; an equal time is in order', () => {
+    const codes = (...at: string[]) => run(build('report', ['close', { at: at[0]! }], ['triage', { at: at[1]! }])).results.map((r) => r.code);
+    // The rejected close at 12:00 is the latest time seen, though the last accepted event is at 09:00.
+    expect(codes('2027-05-03T12:00Z', '2027-05-03T11:59Z')).toEqual(['OK', 'NO_SUCH_TRANSITION', 'OUT_OF_ORDER']);
+    expect(codes('2027-05-03T12:00Z', '2027-05-03T12:00Z')).toEqual(['OK', 'NO_SUCH_TRANSITION', 'OK']);
+  });
+});
+
 describe('reopening', () => {
   it('a dismissed incident: reported, cycle 2, feature and flags kept, clocks restarted and provisional', () => {
     const events = build('report', 'dismiss', 'reopen');
