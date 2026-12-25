@@ -2,7 +2,7 @@
 
 ## ▶ 2026-12-24 (cloud, scheduled kickoff run, nobody watching): PRD, kickoff kit and Phase 1 plan written. **Documents only. Nothing is built. Not deployed.**
 
-Branch `kickoff`, draft pull request #PR_NUMBER ("misfire: PRD, kickoff kit and Phase 1 engines"), not merged.
+Branch `kickoff`, draft pull request [#1](https://github.com/shanelabountyai/misfire/pull/1) ("misfire: PRD, kickoff kit and Phase 1 engines"), not merged.
 `main` holds one commit (`2d274cc`, `README.md` only) and is never pushed again.
 
 **Next: the Phase 0-1 build run continues on branch `kickoff`**, from [`KICKOFF.md`](KICKOFF.md) and
@@ -56,11 +56,19 @@ Branch `kickoff`, draft pull request #PR_NUMBER ("misfire: PRD, kickoff kit and 
   generate the Prisma client, run Postgres or push a workflow file; the `npx tsx -e` line in `KICKOFF.md` 3.5;
   whether a local tag makes `foundation:drift` run here as it did in intake-sla.
 - **Run note:** the session had no `add_repo` tool; the repository was already in scope and the push worked (D-5).
-  No model-fit check was made before the run (D-6).
+  No model-fit check was made before the run (D-6). The first eight document commits carry their attribution
+  lines directly under the subject, with no blank line; they were pushed that way and not rewritten.
 
 ### Gate check (documents only; nothing to build or test)
 
-GATE_RESULTS
+Checked with a throwaway script (not committed), on the branch as pushed; as printed:
+
+- 1. files: 8 of 8 named in SCOPE exist
+- 2. invariants: 16 in the PRD (MF-INV-1 to MF-INV-16); 16 have one or more named tests in PHASE1_PLAN.md; 44 named tests in all
+- 3. relative links: 20 checked, 20 resolve
+- 4. KICKOFF.md names the branch, the foundation tag and the gate commands: yes
+
+The same script found 28 decision rows and no `D-` reference in the kit to a row that does not exist.
 
 ### Undecided: 16 Decisions for Shane (PRD section 17), each with a default in force
 
