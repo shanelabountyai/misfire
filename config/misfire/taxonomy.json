@@ -1,0 +1,13 @@
+{
+  "types": [
+    { "id": "wrong", "label": "Wrong: a factual or task error" },
+    { "id": "hallucinated", "label": "Hallucinated: states something that does not exist" },
+    { "id": "unsafe", "label": "Unsafe: could cause harm if followed" },
+    { "id": "off_brand", "label": "Off-brand: tone or content the organisation would not put its name to" },
+    { "id": "leaked", "label": "Leaked: exposed data it should not have" },
+    { "id": "other", "label": "Other" }
+  ],
+  "severities": ["S1", "S2", "S3", "S4"],
+  "evidence_kinds": ["transcript_excerpt", "screenshot_ref", "log_ref", "link_ref"],
+  "audiences": ["internal", "external"]
+}

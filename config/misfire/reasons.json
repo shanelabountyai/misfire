@@ -1,0 +1,6 @@
+{
+  "fix_kinds": ["prompt_change", "guardrail", "retrieval_data", "model_config", "code_change", "process_change", "feature_retired"],
+  "root_causes": ["process_gap", "people_gap", "technology_gap", "unknown"],
+  "dismiss_reasons": ["not_ai_output", "duplicate", "insufficient_evidence", "working_as_intended"],
+  "waiver_reasons": ["not_reproducible", "covered_by_existing_case", "feature_retired", "no_stable_expectation"]
+}

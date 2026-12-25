@@ -1,0 +1,7 @@
+{
+  "features": [
+    { "id": "support-assistant", "label": "Support assistant", "team": "support-ai" },
+    { "id": "sales-email-drafter", "label": "Sales email drafter", "team": "revenue-ai" },
+    { "id": "kb-search", "label": "Knowledge search", "team": "platform-ai" }
+  ]
+}
