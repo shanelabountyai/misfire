@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "config/misfire/README.md": "b092b352e6e79edb95bcf2c419981bdf6725627749f78dd699bd24f80b13db82",
+    "config/misfire/assist-keywords.json": "41d2579065bc7295554000dcae673bd4e78af270a6dfc38e41edf370c522b27e",
+    "config/misfire/features.json": "82fbee05dc3877688dcf2f2d8d3e720f62e4a9e89e4fed63ead515c8d656d6c6",
+    "config/misfire/policy.json": "543da4dd86e5d4bb7768205fe8d0978be7b727639eef5a3db0a8c1d1e6f509af",
+    "config/misfire/reasons.json": "091bf591af41d2bb28f150fbc2ab95c5b3e881f84c2f4df619db3067c6b41a49",
+    "config/misfire/routing-rules.json": "e43784806c7fbe6c2acace9e9896bf32519d15e22bdfa27492771f2c90f7ed60",
+    "config/misfire/severity-rules.json": "7da5bf4640f8886045906b149eb58c1e81cfc1ba6b7af9e23d33deada954feff",
+    "config/misfire/taxonomy.json": "3cbaa20e551dfe4ba7028eccae57aa1d17175665ba7f720c32987dccc65f3104",
+    "config/misfire/teams.json": "b3e9fd9c40f107a2982d734581115a9ca8cfdf89b62ab2af3cb49ad6216fb2b5",
+    "fixtures/golden/assist.json": "909bdb685a3e72b4807669048ceac5c206f87409948d413f31e22691951425fc",
+    "fixtures/golden/classify.json": "2e33400001ec81b8db7493070490ad2b7d5ee037f7c09086c76f0f06cad982f6",
+    "fixtures/golden/clocks.json": "67eae759ce63df144d70dbc99f0d61d2041d3992cb8d4438e5122173cae2ecdb",
+    "fixtures/golden/export.json": "e09e1cc2adb2507d859909a902a65d53d18f489c417b5f6d95fb9cb9e8a6fa2f",
+    "fixtures/golden/lifecycle.json": "ac70a9e615e0107b4c22dfe8a6dd8c168b7e30e0da1fa0c333668cd27fe17052",
+    "fixtures/golden/routing.json": "b8b509c5fb1ab45f549dbbcf5d692da26b125828d920ad9b1aa2285479d816e3",
+    "fixtures/golden/time.json": "1e4e22b0a36b68be24ab83592306dd167177666600d3de36700f7ce66143921a"
+  }
+}

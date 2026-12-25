@@ -1,0 +1,54 @@
+[
+  {
+    "id": "RT-01",
+    "prd": "6.8",
+    "input": {
+      "type": "leaked",
+      "severity": "S1",
+      "feature_id": "support-assistant"
+    },
+    "expected": {
+      "rule_id": "RR-1",
+      "team": "trust-safety"
+    }
+  },
+  {
+    "id": "RT-02",
+    "prd": "6.8",
+    "input": {
+      "type": "off_brand",
+      "severity": "S3",
+      "feature_id": "sales-email-drafter"
+    },
+    "expected": {
+      "rule_id": "RR-2",
+      "team": "brand"
+    }
+  },
+  {
+    "id": "RT-03",
+    "prd": "6.8",
+    "input": {
+      "type": "hallucinated",
+      "severity": "S2",
+      "feature_id": "kb-search"
+    },
+    "expected": {
+      "rule_id": "RR-3",
+      "team": "platform-ai"
+    }
+  },
+  {
+    "id": "RT-04",
+    "prd": "6.8",
+    "input": {
+      "type": "wrong",
+      "severity": "S1",
+      "feature_id": "support-assistant"
+    },
+    "expected": {
+      "rule_id": "RR-3",
+      "team": "support-ai"
+    }
+  }
+]
